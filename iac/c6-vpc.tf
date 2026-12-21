@@ -37,7 +37,7 @@ resource "aws_eip" "nat" {
 #resource-6: NAT Gateway
 resource "aws_nat_gateway" "nat"{
   allocation_id = aws_eip.nat.id
-  subnet_id = value(aws_subnet.public)[0].id
+  subnet_id = values(aws_subnet.public)[0].id
   tags = merge(var.tags, {Name = "${var.environment_name}-nat-gw"})
   depends_on = [aws_internet_gateway.igw]
 }
@@ -55,13 +55,13 @@ resource "aws_route_table" "public_RT"{
 #resource-7: Public Route Table associate to public Subnet
 resource "aws_route_table_association" "public_rt_association" {
   for_each = aws_subnet.public
-  subnet_id = each.value.subnet_id
+  subnet_id = each.value.id
   route_table_id = aws_route_table.public_RT.id
 }
 
 #resource-8: Private Route Table
 resource "aws_route_table" "private_RT" {
-  vpc_id = aws_vpc.main.vpc_id
+  vpc_id = aws_vpc.main.id
   tags = merge(var.tags, {Name = "${var.environment_name}-private-route-table"})
   route{
     cidr_block = "0.0.0.0/0"
@@ -71,8 +71,8 @@ resource "aws_route_table" "private_RT" {
 #resource-9: Route Table associate to private subnet
 resource "aws_route_table_association" "private_rt_association" {
   for_each = aws_subnet.private
-  subnet_id = each.value.subnet_id
-  route_table_id = aws_route_table.private_RT
+  subnet_id = each.value.id
+  route_table_id = aws_route_table.private_RT.id
 }
 
 

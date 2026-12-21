@@ -21,7 +21,7 @@ output "public_subnet_ids"{
 }
 
 output "private_subnets_ids" {
-  value = [for s in aws_aws_subnet.private: s.id]
+  value = [for s in aws_subnet.private: s.id]
   description = "List of private subnet IDs"
 }
 
