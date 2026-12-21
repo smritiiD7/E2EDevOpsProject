@@ -1,13 +1,11 @@
-output "aws_bucket_name" {
-  value = aws_s3_bucket.demo_bucket.bucket
+output "tfstate_bucket_arn" {
+  description = "ARN of the terraform remote state s3 bucket"
+  value = aws_s3_bucket.tfstate_bucket.arn
 }
 
-output "aws_bucket_id" {
-    value = aws_s3_bucket.demo_bucket.id
-}
-
-output "aws_bucket_region" {
-  value = aws_s3_bucket.demo_bucket.region
+output "tfstate_bucket_id" {
+    description = "Bucket ID (SAME AS NAME) for terraform state"
+    value = aws_s3_bucket.tfstate_bucket.id
 }
 
 output "vpc_id" {
